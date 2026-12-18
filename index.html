@@ -291,6 +291,10 @@ html body,html body *:not(svg):not(svg *){font-family:Overpass,"Arial Narrow",Ar
 @supports (text-box:trim-both cap alphabetic){.dr-cell{display:block;align-content:center;text-align:center;text-box:trim-both cap alphabetic}}
 /* let detail lines wrap */
 .srm small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.dt{min-width:30px;box-sizing:border-box}
+/* same-size bidder tags */
+.dt{width:32px!important;min-width:32px!important;padding-left:0!important;padding-right:0!important;text-align:center!important}
+.sgt .tg{width:36px!important;min-width:36px!important;padding-left:0!important;padding-right:0!important}
 </style><link rel="stylesheet" href="/alltime.css">
 </head>
 <body>
@@ -679,4 +683,12 @@ catch(e){$("st").textContent=DATA?"Offline — showing last update":"Can't load 
 if(live){$("st").textContent="Loading…";load();setInterval(load,CFG.refreshSec*1000)}
 else{up=9;const qy=readURL(),q=(location.search.match(/[?&]year=(\d{4})/)||[])[1],now=new Date(),cy=String(now.getFullYear()),inWin=YEARS[cy]&&now>=new Date(cy+'-03-10')&&now<=new Date(cy+'-04-09');if(!location.search&&inWin)view='bracket';setYear(YEARS[q]?q:Object.keys(YEARS).sort().pop(),1)}
 </script><script src="/share.js?v=2" defer></script>
+<script>/* same-size bidder tags: 3-letter tags get smaller text to fit the 2-letter width */
+(()=>{const SEL='.tag,.tg,.dt,.slot b';let q=0;
+ const fix=()=>{q=0;document.querySelectorAll(SEL).forEach(e=>{const t=e.textContent.trim();if(t.length!==3||!/^[A-Z0-9]+$/.test(t))return;if(e.dataset.t3===t)return;
+   if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);e.dataset.t3=t;
+   e.style.fontSize=(e.dataset.fs*0.8).toFixed(2)+'px';e.style.letterSpacing='0';e.style.textIndent='0';e.style.paddingLeft=e.style.paddingRight='2px'})};
+ const go=()=>{if(!q){q=1;requestAnimationFrame(fix)}};
+ if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+ new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 </body></html>
